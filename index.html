@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radio INOVA</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.player {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 300px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+.status {
+    margin: 10px 0;
+    font-size: 14px;
+    color: #00ffcc;
+}
+
+button {
+    background: #00ffcc;
+    border: none;
+    padding: 15px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+button:hover {
+    background: #00ccaa;
+}
+
+.volume {
+    width: 100%;
+}
+
+.meta {
+    margin-top: 15px;
+    font-size: 13px;
+    opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="player">
+    <h1>🎧 RADIO INOVA</h1>
+    <div class="status" id="status">● En vivo</div>
+
+    <audio id="radio">
+        <source src="http://37.157.242.104:19870/;" type="audio/mpeg">
+    </audio>
+
+    <div>
+        <button onclick="toggleRadio()">▶</button>
+    </div>
+
+    <input type="range" min="0" max="1" step="0.01" value="0.5" 
+           class="volume" onchange="setVolume(this.value)">
+
+    <div class="meta" id="meta">
+        🎵 Cargando información...
+    </div>
+</div>
+
+<script>
+let radio = document.getElementById("radio");
+let statusText = document.getElementById("status");
+let playing = false;
+
+function toggleRadio() {
+    if (!playing) {
+        radio.play();
+        statusText.innerHTML = "● En vivo";
+    } else {
+        radio.pause();
+        statusText.innerHTML = "⏸ Pausado";
+    }
+    playing = !playing;
+}
+
+function setVolume(value) {
+    radio.volume = value;
+}
+
+// Simulación de metadata (puedes conectar Icecast después)
+setInterval(() => {
+    document.getElementById("meta").innerHTML = 
+        "🎵 Sonando ahora: Mi Radio Online";
+}, 5000);
+</script>
+
+</body>
+</html>
